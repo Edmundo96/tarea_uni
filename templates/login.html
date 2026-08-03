@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio de sesión</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <p class="eyebrow">Autenticación</p>
+        <h1>Inicio de sesión</h1>
+
+        {% with avisos = get_flashed_messages(with_categories=true) %}
+          {% for categoria, aviso in avisos %}
+            <p role="alert" data-category="{{ categoria }}">{{ aviso }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        {% if mensaje %}
+          <p role="alert">{{ mensaje }}</p>
+        {% endif %}
+
+        <form method="POST">
+          <p>
+            <label for="usuario">Usuario:</label><br />
+            <input type="text" id="usuario" name="usuario" required />
+          </p>
+
+          <p>
+            <label for="password">Contraseña:</label><br />
+            <input type="password" id="password" name="password" required />
+          </p>
+
+          <button class="button" type="submit">Ingresar</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

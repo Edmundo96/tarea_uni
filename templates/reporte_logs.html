@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logs en base de datos</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container container-wide">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Prácticas 6 y 7</p>
+          <h1>Logs en base de datos</h1>
+          <p>Últimos 200 eventos almacenados y clasificados por severidad.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('inicio') }}">
+          Volver al inicio
+        </a>
+      </header>
+
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <p class="alert alert-{{ categoria }}">{{ mensaje }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      <section class="filters-card" aria-labelledby="filters-title">
+        <div class="filters-heading">
+          <div>
+            <h2 id="filters-title">Filtrar registros</h2>
+            <p>Combina criterios para localizar eventos específicos.</p>
+          </div>
+          <a href="{{ url_for('database_logs_report') }}">Limpiar filtros</a>
+        </div>
+        <form class="filters-form" method="GET">
+          <div class="form-field">
+            <label for="nivel">Nivel</label>
+            <select id="nivel" name="nivel">
+              <option value="">Todos</option>
+              {% for nivel in niveles %}
+                <option value="{{ nivel }}" {% if filtros["nivel"] == nivel %}selected{% endif %}>
+                  {{ nivel }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="usuario">Usuario</label>
+            <select id="usuario" name="usuario">
+              <option value="">Todos</option>
+              {% for usuario in usuarios %}
+                <option value="{{ usuario }}" {% if filtros["usuario"] == usuario %}selected{% endif %}>
+                  {{ usuario }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="evento">Evento</label>
+            <select id="evento" name="evento">
+              <option value="">Todos</option>
+              {% for nombre_evento in nombres_evento %}
+                <option value="{{ nombre_evento }}" {% if filtros["evento"] == nombre_evento %}selected{% endif %}>
+                  {{ nombre_evento }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fecha_desde">Desde</label>
+            <input
+              id="fecha_desde"
+              name="fecha_desde"
+              type="date"
+              value="{{ filtros['fecha_desde'] }}"
+            />
+          </div>
+          <div class="form-field">
+            <label for="fecha_hasta">Hasta</label>
+            <input
+              id="fecha_hasta"
+              name="fecha_hasta"
+              type="date"
+              value="{{ filtros['fecha_hasta'] }}"
+            />
+          </div>
+          <div class="filter-actions">
+            <button class="button" type="submit">Aplicar filtros</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="summary-grid summary-grid-five" aria-label="Resumen">
+        <article class="summary-card">
+          <span>Total</span>
+          <strong>{{ resumen["total"] }}</strong>
+        </article>
+        <article class="summary-card level-card-debug">
+          <span>DEBUG</span>
+          <strong>{{ resumen["debug"] }}</strong>
+        </article>
+        <article class="summary-card level-card-info">
+          <span>INFO</span>
+          <strong>{{ resumen["info"] }}</strong>
+        </article>
+        <article class="summary-card level-card-warning">
+          <span>WARNING</span>
+          <strong>{{ resumen["warning"] }}</strong>
+        </article>
+        <article class="summary-card level-card-error">
+          <span>ERROR</span>
+          <strong>{{ resumen["error"] }}</strong>
+        </article>
+      </section>
+
+      <section class="table-card">
+        {% if eventos %}
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha y hora</th>
+                  <th>Usuario</th>
+                  <th>Evento</th>
+                  <th>Nivel</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for evento in eventos %}
+                  <tr>
+                    <td>{{ evento["id"] }}</td>
+                    <td>{{ evento["fecha_hora"] }}</td>
+                    <td>{{ evento["usuario"] or "-" }}</td>
+                    <td><span class="event-name">{{ evento["evento"] }}</span></td>
+                    <td>
+                      <span class="level-badge level-{{ evento['nivel'] | lower }}">
+                        {{ evento["nivel"] }}
+                      </span>
+                    </td>
+                    <td class="log-detail">{{ evento["detalle"] or "-" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="empty-state">Todavía no existen logs en la base de datos.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

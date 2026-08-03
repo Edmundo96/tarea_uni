@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error interno</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <p class="eyebrow">Error 500</p>
+        <h1>No pudimos completar la solicitud</h1>
+        <p>
+          Ocurrió un error interno. El incidente fue registrado para su
+          revisión.
+        </p>
+        <a class="button" href="{{ url_for('inicio') }}">Volver al inicio</a>
+      </section>
+    </main>
+  </body>
+</html>

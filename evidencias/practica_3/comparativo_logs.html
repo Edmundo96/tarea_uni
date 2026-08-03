@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica 3 - Comparación de logs</title>
+    <style>
+      @page { size: letter; margin: 18mm; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: #172033;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; }
+      h2 { margin-top: 28px; color: #244ea2; font-size: 20px; break-after: avoid; }
+      h3 { margin-bottom: 8px; }
+      .eyebrow {
+        margin: 0 0 6px;
+        color: #2457c5;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .notice {
+        padding: 12px 14px;
+        border-left: 4px solid #d97706;
+        background: #fff7ed;
+      }
+      .example {
+        padding: 14px;
+        border-radius: 8px;
+        font-family: monospace;
+        overflow-wrap: anywhere;
+      }
+      .insecure { border: 1px solid #fecaca; background: #fff1f2; }
+      .secure { border: 1px solid #bbf7d0; background: #f0fdf4; }
+      table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+      th, td { padding: 10px; border: 1px solid #dce3ef; text-align: left; vertical-align: top; }
+      th { background: #edf3ff; }
+      code { color: #9f1239; }
+      .result {
+        padding: 14px;
+        border: 1px solid #bbf7d0;
+        border-radius: 8px;
+        background: #f0fdf4;
+      }
+      footer { margin-top: 32px; color: #667085; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <p class="eyebrow">Seguridad de aplicaciones web</p>
+    <h1>Práctica 3: Protección de información sensible en los logs</h1>
+    <p>
+      Comparación entre un registro que expone contraseñas, tokens y cookies y
+      otro que conserva la utilidad de auditoría sin revelar esos valores.
+    </p>
+
+    <p class="notice">
+      <strong>Aviso:</strong> todos los valores del ejemplo inseguro son ficticios.
+      El archivo demostrativo no está conectado a la aplicación real.
+    </p>
+
+    <h2>Ejemplo inseguro</h2>
+    <div class="example insecure">
+      2026-08-02 10:00:00 | WARNING | usuario=usuario_demo |
+      evento=LOGIN_FALLIDO | password=CLAVE_FICTICIA_NO_REAL |
+      token=TOKEN_FICTICIO_NO_REAL | cookie=COOKIE_FICTICIA_NO_REAL
+    </div>
+    <p>
+      Quien obtenga acceso al archivo podría reutilizar esos secretos para tomar
+      control de cuentas o sesiones.
+    </p>
+
+    <h2>Ejemplo seguro</h2>
+    <div class="example secure">
+      2026-08-02 10:00:00 | WARNING | usuario=usuario_demo |
+      evento=LOGIN_FALLIDO | detalle=Credenciales inválidas |
+      password=[REDACTADO] | token=[REDACTADO] | cookie=[REDACTADO]
+    </div>
+    <p>
+      El evento sigue siendo útil para monitoreo, pero los valores sensibles no
+      pueden recuperarse desde el registro.
+    </p>
+
+    <h2>Comparación</h2>
+    <table>
+      <thead>
+        <tr><th>Dato</th><th>Riesgo inseguro</th><th>Tratamiento seguro</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Contraseña</td><td>Control de la cuenta</td><td>Omitir o redactar</td></tr>
+        <tr><td>Token</td><td>Suplantación o acceso a API</td><td>Redactar completamente</td></tr>
+        <tr><td>Cookie</td><td>Secuestro de sesión</td><td>Redactar completamente</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Protección implementada</h2>
+    <ol>
+      <li>Los controladores no envían secretos al registrador.</li>
+      <li>
+        <code>redact_sensitive_data()</code> detecta cualquier valor sensible
+        recibido accidentalmente y lo sustituye por <code>[REDACTADO]</code> antes
+        de escribir en el archivo o en SQLite.
+      </li>
+      <li>Las contraseñas de usuarios se almacenan como hashes.</li>
+      <li>Los saltos de línea se eliminan para impedir entradas falsas.</li>
+    </ol>
+
+    <h2>Resultado de la verificación</h2>
+    <p class="result">
+      <strong>Prueba superada:</strong> los valores ficticios enviados como
+      password, token, cookie y authorization no aparecieron en
+      <code>seguridad.log</code> ni en <code>eventos_seguridad</code>. Ambos destinos
+      almacenaron <code>[REDACTADO]</code>.
+    </p>
+
+    <h2>Conclusión</h2>
+    <p>
+      Los logs deben registrar el evento y su contexto operativo, nunca el secreto
+      usado. La omisión es la primera defensa y la redacción automática reduce el
+      impacto de errores futuros de programación.
+    </p>
+
+    <footer>Práctica 3 · Creación y gestión de logs</footer>
+  </body>
+</html>

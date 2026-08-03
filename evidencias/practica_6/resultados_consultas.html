@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados SQL — Práctica 6</title>
+    <style>
+      :root { color: #dbeafe; background: #0f172a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      body { margin: 0; padding: 36px; }
+      h1 { margin: 0 0 8px; color: #f8fafc; font-family: system-ui, sans-serif; }
+      p { margin: 0 0 24px; color: #94a3b8; }
+      .query { margin: 22px 0 12px; padding: 14px 18px; border-left: 4px solid #38bdf8; background: #172033; color: #bae6fd; white-space: pre-wrap; }
+      .summary { display: flex; gap: 14px; margin-bottom: 20px; }
+      .summary span { padding: 9px 13px; border: 1px solid #334155; border-radius: 8px; background: #172033; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 10px 12px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+      th { background: #1e293b; color: #7dd3fc; }
+      td:last-child { white-space: normal; }
+      .info { color: #60a5fa; font-weight: 700; }
+      .warning { color: #fbbf24; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <h1>Práctica 6 — Resultados de consultas SQL</h1>
+    <p>Base de datos: instance/practicas.db · Verificación: 2026-08-03</p>
+    <div class="query">SELECT nivel, COUNT(*) AS total
+FROM eventos_seguridad
+GROUP BY nivel ORDER BY nivel;</div>
+    <div class="summary">
+      <span><strong>INFO:</strong> 96</span>
+      <span><strong>WARNING:</strong> 49</span>
+      <span><strong>Total:</strong> 145 registros</span>
+    </div>
+    <div class="query">SELECT id, fecha_hora, usuario, evento, nivel, detalle
+FROM eventos_seguridad ORDER BY id DESC LIMIT 8;</div>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Fecha y hora</th><th>Usuario</th><th>Evento</th><th>Nivel</th><th>Detalle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>145</td><td>2026-08-03 00:13:09</td><td>admin</td><td>CONSULTA_LOGS_BASE_DATOS</td><td class="info">INFO</td><td>Consulta del reporte general de logs; filtros=ninguno; ip=127.0.0.1</td></tr>
+        <tr><td>144</td><td>2026-08-03 00:13:09</td><td>admin</td><td>ACCESO_AUTORIZADO_ROL</td><td class="info">INFO</td><td>ruta=/reporte-logs; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1</td></tr>
+        <tr><td>143</td><td>2026-08-03 00:13:09</td><td>admin</td><td>CONSULTA_LOGS_BASE_DATOS</td><td class="info">INFO</td><td>Consulta del reporte general de logs; filtros=nivel; ip=127.0.0.1</td></tr>
+        <tr><td>142</td><td>2026-08-03 00:13:09</td><td>admin</td><td>ACCESO_AUTORIZADO_ROL</td><td class="info">INFO</td><td>ruta=/reporte-logs; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1</td></tr>
+        <tr><td>141</td><td>2026-08-03 00:13:09</td><td>usuario_demo</td><td>ACCESO_DENEGADO_ROL</td><td class="warning">WARNING</td><td>ruta=/reporte-logs; rol_actual=usuario; roles_requeridos=administrador; ip=127.0.0.1</td></tr>
+        <tr><td>140</td><td>2026-08-03 00:13:09</td><td>anonimo</td><td>ACCESO_NO_AUTORIZADO</td><td class="warning">WARNING</td><td>ruta=/reporte-logs; rol_actual=anonimo; roles_requeridos=administrador; ip=127.0.0.1</td></tr>
+        <tr><td>139</td><td>2026-08-03 00:12:39</td><td>admin</td><td>CONSULTA_LOGS_BASE_DATOS</td><td class="info">INFO</td><td>Consulta del reporte general de logs; filtros=ninguno; ip=127.0.0.1</td></tr>
+        <tr><td>138</td><td>2026-08-03 00:12:39</td><td>admin</td><td>ACCESO_AUTORIZADO_ROL</td><td class="info">INFO</td><td>ruta=/reporte-logs; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1</td></tr>
+      </tbody>
+    </table>
+  </body>
+</html>

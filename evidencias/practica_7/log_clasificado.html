@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log clasificado — Práctica 7</title>
+    <style>
+      :root { color: #dbeafe; background: #0f172a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      body { margin: 0; padding: 42px; }
+      h1 { margin: 0; color: #f8fafc; font-family: system-ui, sans-serif; }
+      p { margin: 8px 0 28px; color: #94a3b8; }
+      .line { margin: 10px 0; padding: 15px 18px; border: 1px solid #334155; border-left-width: 5px; border-radius: 8px; background: #172033; overflow-wrap: anywhere; }
+      .debug { border-left-color: #94a3b8; }
+      .info { border-left-color: #3b82f6; }
+      .warning { border-left-color: #f59e0b; }
+      .error { border-left-color: #ef4444; }
+      .debug strong { color: #cbd5e1; }
+      .info strong { color: #60a5fa; }
+      .warning strong { color: #fbbf24; }
+      .error strong { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <h1>Práctica 7 — Archivo de log clasificado</h1>
+    <p>Fragmento verificado de logs/seguridad.log</p>
+    <div class="line debug">2026-08-02 18:30:01 | <strong>DEBUG</strong> | usuario=sistema | evento=DEMOSTRACION_NIVEL_DEBUG | detalle=Información técnica útil para diagnóstico.</div>
+    <div class="line info">2026-08-02 18:30:01 | <strong>INFO</strong> | usuario=sistema | evento=DEMOSTRACION_NIVEL_INFO | detalle=Operación normal completada correctamente.</div>
+    <div class="line warning">2026-08-02 18:30:01 | <strong>WARNING</strong> | usuario=sistema | evento=DEMOSTRACION_NIVEL_WARNING | detalle=Situación anómala o intento de acceso que requiere atención.</div>
+    <div class="line error">2026-08-02 18:30:01 | <strong>ERROR</strong> | usuario=sistema | evento=DEMOSTRACION_NIVEL_ERROR | detalle=Fallo interno que impidió completar una operación.</div>
+    <div class="line debug">2026-08-02 18:30:07 | <strong>DEBUG</strong> | usuario=anonimo | evento=FORMULARIO_LOGIN_MOSTRADO | detalle=Formulario de autenticación solicitado; ip=127.0.0.1</div>
+    <div class="line error">2026-08-02 18:30:07 | <strong>ERROR</strong> | usuario=anonimo | evento=ERROR_INTERNO_APLICACION | detalle=tipo=RuntimeError; ip=127.0.0.1</div>
+  </body>
+</html>

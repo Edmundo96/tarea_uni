@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitácora de auditoría</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container container-wide">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Práctica 4</p>
+          <h1>Bitácora de auditoría</h1>
+          <p>Historial administrativo de modificaciones sobre perfiles.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('inicio') }}">
+          Volver al inicio
+        </a>
+      </header>
+
+      <section class="summary-grid summary-grid-four" aria-label="Resumen">
+        <article class="summary-card">
+          <span>Total de cambios</span>
+          <strong>{{ resumen["total"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Usuarios actores</span>
+          <strong>{{ resumen["actores"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Usuarios afectados</span>
+          <strong>{{ resumen["usuarios_afectados"] }}</strong>
+        </article>
+        <article class="summary-card summary-date">
+          <span>Último cambio</span>
+          <strong>{{ resumen["ultimo_cambio"] or "Sin cambios" }}</strong>
+        </article>
+      </section>
+
+      <section class="table-card">
+        {% if cambios %}
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha y hora</th>
+                  <th>Usuario actor</th>
+                  <th>Usuario afectado</th>
+                  <th>Campo modificado</th>
+                  <th>Valor anterior</th>
+                  <th>Valor nuevo</th>
+                  <th>Dirección IP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for cambio in cambios %}
+                  <tr>
+                    <td>{{ cambio["fecha_hora"] }}</td>
+                    <td>{{ cambio["usuario_actor"] }}</td>
+                    <td>{{ cambio["usuario_afectado"] }}</td>
+                    <td>
+                      <span class="field-badge">
+                        {{ cambio["campo_modificado"] }}
+                      </span>
+                    </td>
+                    <td class="audit-value">
+                      {{ cambio["valor_anterior"] or "(vacío)" }}
+                    </td>
+                    <td class="audit-value">
+                      {{ cambio["valor_nuevo"] or "(vacío)" }}
+                    </td>
+                    <td>{{ cambio["direccion_ip"] }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="empty-state">Todavía no existen cambios auditados.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

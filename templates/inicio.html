@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prácticas de seguridad web</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <p class="eyebrow">Seguridad de aplicaciones web</p>
+        <h1>Prácticas de seguridad web</h1>
+
+        {% if usuario %}
+          <p>Sesión iniciada como <strong>{{ usuario }}</strong>.</p>
+          <p>Rol: {{ rol }}</p>
+          <p>
+            <a href="{{ url_for('panel') }}">Entrar al panel restringido</a>
+          </p>
+          <p><a href="{{ url_for('profile') }}">Consultar mi perfil</a></p>
+
+          <div class="role-links">
+            <span>Zonas de prueba por rol</span>
+            <a href="{{ url_for('administrator_area') }}">
+              Zona de administración
+            </a>
+            <a href="{{ url_for('user_area') }}">Zona de usuario</a>
+            <a href="{{ url_for('guest_area') }}">Zona de invitado</a>
+          </div>
+
+          {% if rol == "administrador" %}
+            <p>
+              <a href="{{ url_for('failed_attempts_report') }}">
+                Consultar reporte de intentos fallidos
+              </a>
+            </p>
+            <p>
+              <a href="{{ url_for('access_events_report') }}">
+                Consultar reporte de eventos de acceso
+              </a>
+            </p>
+            <p>
+              <a href="{{ url_for('database_logs_report') }}">
+                Consultar logs de la base de datos
+              </a>
+            </p>
+            <p>
+              <a href="{{ url_for('audit_log') }}">
+                Consultar bitácora de auditoría
+              </a>
+            </p>
+          {% endif %}
+
+          <form action="{{ url_for('logout') }}" method="POST">
+            <button class="button" type="submit">Cerrar sesión</button>
+          </form>
+        {% else %}
+          <p>No has iniciado sesión.</p>
+          <a class="button" href="{{ url_for('login') }}">Iniciar sesión</a>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

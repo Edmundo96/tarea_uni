@@ -1,0 +1,6 @@
+2026-08-02 17:49:18 | INFO | usuario=admin | evento=ACCESO_AUTORIZADO_ROL | detalle=ruta=/zona-administrador; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1
+2026-08-02 17:49:19 | WARNING | usuario=usuario_demo | evento=ACCESO_DENEGADO_ROL | detalle=ruta=/zona-administrador; rol_actual=usuario; roles_requeridos=administrador; ip=127.0.0.1
+2026-08-02 17:49:19 | INFO | usuario=usuario_demo | evento=ACCESO_AUTORIZADO_ROL | detalle=ruta=/zona-usuario; rol_actual=usuario; roles_requeridos=administrador,usuario; ip=127.0.0.1
+2026-08-02 17:49:20 | WARNING | usuario=invitado_demo | evento=ACCESO_DENEGADO_ROL | detalle=ruta=/zona-usuario; rol_actual=invitado; roles_requeridos=administrador,usuario; ip=127.0.0.1
+2026-08-02 17:49:20 | INFO | usuario=invitado_demo | evento=ACCESO_AUTORIZADO_ROL | detalle=ruta=/zona-invitado; rol_actual=invitado; roles_requeridos=administrador,invitado,usuario; ip=127.0.0.1
+2026-08-02 17:49:21 | INFO | usuario=admin | evento=ACCESO_AUTORIZADO_ROL | detalle=ruta=/reporte-accesos; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1

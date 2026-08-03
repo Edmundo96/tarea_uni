@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi perfil</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Práctica 4</p>
+          <h1>Mi perfil</h1>
+          <p>Consulta y actualiza los datos asociados con tu cuenta.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('inicio') }}">
+          Volver al inicio
+        </a>
+      </header>
+
+      <section class="card">
+        {% with avisos = get_flashed_messages(with_categories=true) %}
+          {% for categoria, aviso in avisos %}
+            <p class="alert alert-{{ categoria }}" role="status">{{ aviso }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        {% if errores.get("formulario") %}
+          <p class="alert alert-warning" role="alert">
+            {{ errores["formulario"] }}
+          </p>
+        {% endif %}
+
+        <div class="profile-grid">
+          <article class="profile-item">
+            <span>Usuario</span>
+            <strong>{{ perfil["usuario"] }}</strong>
+          </article>
+          <article class="profile-item">
+            <span>Rol</span>
+            <strong>{{ perfil["rol"] }}</strong>
+          </article>
+          <article class="profile-item">
+            <span>Última actualización</span>
+            <strong>{{ perfil["fecha_actualizacion"] }}</strong>
+          </article>
+        </div>
+
+        <form class="profile-form" method="POST" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+          <div class="form-field">
+            <label for="nombre">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              value="{{ valores['nombre'] }}"
+              minlength="2"
+              maxlength="100"
+              autocomplete="name"
+              required
+            />
+            {% if errores.get("nombre") %}
+              <small class="field-error">{{ errores["nombre"] }}</small>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              value="{{ valores['correo'] }}"
+              maxlength="254"
+              autocomplete="email"
+            />
+            {% if errores.get("correo") %}
+              <small class="field-error">{{ errores["correo"] }}</small>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="telefono">Teléfono</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              value="{{ valores['telefono'] }}"
+              maxlength="30"
+              autocomplete="tel"
+            />
+            {% if errores.get("telefono") %}
+              <small class="field-error">{{ errores["telefono"] }}</small>
+            {% endif %}
+          </div>
+
+          <button class="button" type="submit">Guardar cambios</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

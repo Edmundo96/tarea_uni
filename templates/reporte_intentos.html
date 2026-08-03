@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reporte de intentos fallidos</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container container-wide">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Práctica 2</p>
+          <h1>Intentos fallidos de autenticación</h1>
+          <p>Reporte administrativo del historial detectado.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('inicio') }}">
+          Volver al inicio
+        </a>
+      </header>
+
+      <section class="summary-grid" aria-label="Resumen">
+        <article class="summary-card">
+          <span>Total de intentos</span>
+          <strong>{{ resumen["total"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Usuarios detectados</span>
+          <strong>{{ resumen["usuarios"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Mayor número de intento</span>
+          <strong>{{ resumen["maximo_intentos"] }}</strong>
+        </article>
+      </section>
+
+      <section class="table-card">
+        {% if intentos %}
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha y hora</th>
+                  <th>Usuario</th>
+                  <th>Motivo</th>
+                  <th>Número de intento</th>
+                  <th>Dirección IP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for intento in intentos %}
+                  <tr>
+                    <td>{{ intento["id"] }}</td>
+                    <td>{{ intento["fecha_hora"] }}</td>
+                    <td>{{ intento["usuario"] }}</td>
+                    <td>{{ intento["motivo"] }}</td>
+                    <td>
+                      <span class="attempt-number">
+                        {{ intento["numero_intento"] }}
+                      </span>
+                    </td>
+                    <td>{{ intento["direccion_ip"] }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="empty-state">Todavía no se han detectado intentos fallidos.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

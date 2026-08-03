@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reporte de eventos de acceso</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container container-wide">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Práctica 5</p>
+          <h1>Eventos de acceso por roles</h1>
+          <p>Reporte administrativo de accesos permitidos e indebidos.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('inicio') }}">
+          Volver al inicio
+        </a>
+      </header>
+
+      <section class="summary-grid summary-grid-four" aria-label="Resumen">
+        <article class="summary-card">
+          <span>Total de eventos</span>
+          <strong>{{ resumen["total"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Autorizados</span>
+          <strong>{{ resumen["autorizados"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Denegados por rol</span>
+          <strong>{{ resumen["denegados"] }}</strong>
+        </article>
+        <article class="summary-card">
+          <span>Anónimos</span>
+          <strong>{{ resumen["anonimos"] }}</strong>
+        </article>
+      </section>
+
+      <section class="table-card">
+        {% if eventos %}
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha y hora</th>
+                  <th>Usuario</th>
+                  <th>Resultado</th>
+                  <th>Rol actual</th>
+                  <th>Ruta</th>
+                  <th>Roles requeridos</th>
+                  <th>Dirección IP</th>
+                  <th>Nivel</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for evento in eventos %}
+                  <tr>
+                    <td>{{ evento["fecha_hora"] }}</td>
+                    <td>{{ evento["usuario"] }}</td>
+                    <td>
+                      <span class="status-badge status-{{ evento['resultado_clase'] }}">
+                        {{ evento["resultado"] }}
+                      </span>
+                    </td>
+                    <td>{{ evento["rol_actual"] }}</td>
+                    <td>{{ evento["ruta"] }}</td>
+                    <td>{{ evento["roles_requeridos"] }}</td>
+                    <td>{{ evento["direccion_ip"] }}</td>
+                    <td>{{ evento["nivel"] }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="empty-state">Todavía no existen eventos de acceso.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+2026-08-02 18:30:01 | DEBUG | usuario=sistema | evento=DEMOSTRACION_NIVEL_DEBUG | detalle=Evento académico controlado; criterio=Información técnica útil para diagnóstico.
+2026-08-02 18:30:01 | INFO | usuario=sistema | evento=DEMOSTRACION_NIVEL_INFO | detalle=Evento académico controlado; criterio=Operación normal completada correctamente.
+2026-08-02 18:30:01 | WARNING | usuario=sistema | evento=DEMOSTRACION_NIVEL_WARNING | detalle=Evento académico controlado; criterio=Situación anómala o intento de acceso que requiere atención.
+2026-08-02 18:30:01 | ERROR | usuario=sistema | evento=DEMOSTRACION_NIVEL_ERROR | detalle=Evento académico controlado; criterio=Fallo interno que impidió completar una operación.
+2026-08-02 18:30:07 | DEBUG | usuario=anonimo | evento=FORMULARIO_LOGIN_MOSTRADO | detalle=Formulario de autenticación solicitado; ip=127.0.0.1
+2026-08-02 18:30:07 | ERROR | usuario=anonimo | evento=ERROR_INTERNO_APLICACION | detalle=ruta=/__practica7_error_controlado; tipo=RuntimeError; ip=127.0.0.1

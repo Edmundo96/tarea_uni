@@ -1,0 +1,4 @@
+2026-08-02 17:54:58 | INFO | usuario=usuario_demo | evento=ACTUALIZACION_PERFIL | detalle=Campos modificados=nombre,correo,telefono; total=3; ip=127.0.0.1
+2026-08-02 17:56:01 | WARNING | usuario=usuario_demo | evento=ACCESO_DENEGADO_ROL | detalle=ruta=/auditoria; rol_actual=usuario; roles_requeridos=administrador; ip=127.0.0.1
+2026-08-02 17:56:02 | INFO | usuario=admin | evento=ACCESO_AUTORIZADO_ROL | detalle=ruta=/auditoria; rol_actual=administrador; roles_requeridos=administrador; ip=127.0.0.1
+2026-08-02 17:56:02 | INFO | usuario=admin | evento=CONSULTA_BITACORA_AUDITORIA | detalle=Consulta de bitácora de cambios; ip=127.0.0.1
